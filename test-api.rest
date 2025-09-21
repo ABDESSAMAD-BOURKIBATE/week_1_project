@@ -1,0 +1,68 @@
+# Test GET all students with pagination
+GET http://localhost:5001/students?page=1&limit=2
+
+# Test GET all students with search
+GET http://localhost:5001/students?name=doe
+
+# Test GET specific student
+GET http://localhost:5001/students/1
+
+# Test POST new student (valid)
+POST http://localhost:5001/students
+Content-Type: application/json
+
+{
+    "name": "Alice Smith",
+    "email": "alice.smith@example.com",
+    "age": 19,
+    "gender": "female"
+}
+
+# Test POST new student (invalid - missing email)
+POST http://localhost:5001/students
+Content-Type: application/json
+
+{
+    "name": "Bob Smith",
+    "age": 20,
+    "gender": "male"
+}
+
+# Test POST new student (invalid - duplicate email)
+POST http://localhost:5001/students
+Content-Type: application/json
+
+{
+    "name": "Bob Smith",
+    "email": "john.doe@example.com",
+    "age": 20,
+    "gender": "male"
+}
+
+# Test PUT update student (valid)
+PUT http://localhost:5001/students/1
+Content-Type: application/json
+
+{
+    "name": "John Doe Updated",
+    "email": "john.updated@example.com",
+    "age": 21,
+    "gender": "male"
+}
+
+# Test PUT update student (invalid - invalid email)
+PUT http://localhost:5001/students/1
+Content-Type: application/json
+
+{
+    "name": "John Doe Updated",
+    "email": "invalid-email",
+    "age": 21,
+    "gender": "male"
+}
+
+# Test DELETE student
+DELETE http://localhost:5001/students/1
+
+# Test DELETE non-existent student
+DELETE http://localhost:5001/students/999
